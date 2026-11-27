@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Yield Prediction</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #fff;
+        }
+
+        .container {
+            background-color: rgba(0, 100, 0, 0.7); /* Dark green transparent box */
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #f2f2f2;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        input[type="submit"] {
+            margin-top: 20px;
+            width: 100%;
+            background-color: #f4c542;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #ffb400;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🌾 Enter Crop Parameters 🌧️</h2>
+        <form action="/predict" method="post">
+            <label for="rainfall">Rainfall (mm):</label>
+            <input type="text" name="rainfall" required>
+
+            <label for="temperature">Temperature (°C):</label>
+            <input type="text" name="temperature" required>
+
+            <label for="humidity">Humidity (%):</label>
+            <input type="text" name="humidity" required>
+
+            <label for="soil_ph">Soil pH:</label>
+            <input type="text" name="soil_ph" required>
+
+            <input type="submit" value="Predict Yield">
+        </form>
+    </div>
+</body>
+</html>
